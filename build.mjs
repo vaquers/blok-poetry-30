@@ -5,6 +5,9 @@ const covers=Array.from({length:30},(_,i)=>inline('covers/'+String(i+1).padStart
 const assets='const bundled='+JSON.stringify({photos,covers})+';\n'
 let html=read('index.html','utf8').replace('<link rel="stylesheet" href="style.css">',()=>'<style>'+read('style.css','utf8')+'</style>')
 html=html.replace('<link rel="stylesheet" href="indicator.css">',()=>'<style>'+read('indicator.css','utf8')+'</style>')
+for(const [file,mime] of [["hero/blok.png","image/png"],["hero/unbounded.woff2","font/woff2"]]){
+ html=html.replaceAll(file,"data:"+mime+";base64,"+read(file).toString("base64"))
+}
 for(const n of ['poems','app','indicator']){
  const js=(n==='app'?assets:'')+read(n+'.js','utf8')
  html=html.replace('<script src="'+n+'.js"></script>',()=>'<script>'+js+'</script>')

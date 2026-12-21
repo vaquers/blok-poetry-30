@@ -3,3 +3,4 @@ COPY indicator.js indicator.css index.html app.js style.css poems.js /usr/share/
 COPY covers /usr/share/nginx/html/covers
 COPY photos /usr/share/nginx/html/photos
 EXPOSE 80
+COPY hero /usr/share/nginx/html/hero
