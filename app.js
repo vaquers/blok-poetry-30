@@ -38,6 +38,7 @@ const nativeBack=tg?.isVersionAtLeast('6.1')?tg.BackButton:null
 $('#close').hidden=!!nativeBack
 const photo=p=>`<figure><img src="${photoUrl(p)}" alt="${captions[p]}"><figcaption><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:${photos[p]}">${captions[p]}</a></figcaption></figure>`
 function openPage(i){
+ reader.classList.toggle('poem-reader', i >= 0)
  if(!reader.open){history.pushState({reading:true},'');reader.showModal();nativeBack?.show()}
  const x=poems[i]
  $('#num').textContent=x?'№ '+number(i)+' / 30':'Обложка'

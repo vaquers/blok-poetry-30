@@ -58,3 +58,18 @@ nav{justify-content:center;min-height:calc(48px + var(--top))}
 [hidden]{display:none!important}
 #track{position:fixed;top:50%;right:max(1px,calc(50% - 249px));transform:translateY(-50%);z-index:5}
 figcaption a::after{content:"";display:inline-block;width:.72em;height:1em;vertical-align:-.15em;margin-left:.32em;background:currentColor;-webkit-mask:url(symbols/chevron.right.svg) center/contain no-repeat;mask:url(symbols/chevron.right.svg) center/contain no-repeat}
+
+#reader-aurora{display:none}
+.poem-reader{background:#000;color:#f5f2ee;isolation:isolate}
+.poem-reader #reader-aurora{
+ display:block;position:absolute;inset:0 0 auto;height:clamp(270px,52vh,520px);
+ pointer-events:none;z-index:-1;
+ background:radial-gradient(ellipse 75% 62% at 12% 0%,#94a3b852,transparent),
+            radial-gradient(ellipse 65% 58% at 95% 0%,#94a3b848,transparent);
+}
+.poem-reader nav{background:#090b10bc;border-color:#94a3b84d;backdrop-filter:blur(12px)}
+.poem-reader article{background:none}
+.poem-reader .plate{border-color:#ffffff30;mix-blend-mode:normal}
+.poem-reader aside b{color:#aab8ca}
+.poem-reader figure img{mix-blend-mode:normal}
+.poem-reader figcaption{color:#c3ccd9}
