@@ -65,10 +65,8 @@ figcaption a::after{content:"";display:inline-block;width:.72em;height:1em;verti
 #reader-aurora{display:none}
 .poem-reader{background:#000;color:#f5f2ee;isolation:isolate}
 .poem-reader #reader-aurora{
- display:block;position:absolute;inset:0 0 auto;height:clamp(270px,52vh,520px);
+ display:block;position:sticky;top:0;height:0;
  pointer-events:none;z-index:-1;
- background:radial-gradient(ellipse 75% 62% at 12% 0%,#94a3b852,transparent),
-            radial-gradient(ellipse 65% 58% at 95% 0%,#94a3b848,transparent);
 }
 .poem-reader nav{background:#090b10bc;border-color:#94a3b84d;backdrop-filter:blur(12px)}
 .poem-reader article{background:none}
@@ -85,9 +83,6 @@ article .ep,article aside{font:400 clamp(13px,3.8cqw,16px)/1.65 Unbounded,sans-s
 article .ep{font-style:italic}
 article .by,article aside b,article figcaption,article a,article .kicker{font-family:Unbounded,sans-serif}
 
-.poem-reader #reader-aurora{
- position:sticky;top:0;height:0;z-index:3;background:none;
-}
 .poem-reader #reader-aurora::before,
 .poem-reader #reader-aurora .aurora-container{
  position:absolute;inset:0 0 auto;height:clamp(270px,52vh,520px);
