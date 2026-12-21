@@ -57,3 +57,4 @@ nav{justify-content:center;min-height:calc(48px + var(--top))}
 #close{position:absolute;left:5%}
 [hidden]{display:none!important}
 #track{position:fixed;top:50%;right:max(1px,calc(50% - 249px));transform:translateY(-50%);z-index:5}
+figcaption a::after{content:"";display:inline-block;width:.72em;height:1em;vertical-align:-.15em;margin-left:.32em;background:currentColor;-webkit-mask:url(symbols/chevron.right.svg) center/contain no-repeat;mask:url(symbols/chevron.right.svg) center/contain no-repeat}
