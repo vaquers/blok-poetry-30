@@ -29,7 +29,7 @@ while (true) {
       if (message?.chat.type === 'private' && /^\/start(?:\s|$)/.test(message.text ?? '')) {
         await telegram('sendMessage', {
           chat_id: message.chat.id,
-          text: '«Серебряный век» — 30 стихотворений Александра Блока.',
+          text: '«Серебряный век» – 30 стихотворений Александра Блока.',
           reply_markup: {
             inline_keyboard: [[{ text: 'Открыть сборник', web_app: { url: appUrl } }]],
           },
