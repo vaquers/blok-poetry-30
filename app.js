@@ -37,15 +37,24 @@ feed.append(...papers)
 const nativeBack=tg?.isVersionAtLeast('6.1')?tg.BackButton:null
 $('#close').hidden=!!nativeBack
 const photo=p=>`<figure><img src="${photoUrl(p)}" alt="${captions[p]}"><figcaption><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:${photos[p]}">${captions[p]}</a></figcaption></figure>`
+function collectionCover(){
+ const portrait = typeof bundled === 'undefined' ? 'hero/blok.png' : bundled.portrait
+ return `<div class="collection-cover">
+  <p class="cover-author">Александр Блок</p>
+  <h2>Серебряный<br>век</h2>
+  <p class="cover-count">30 стихотворений</p>
+  <img class="cover-portrait" src="${portrait}" alt="Портрет Александра Блока">
+  <p class="cover-intro">От ночного фонаря до восхода солнца. Я собрал эти стихи, чтобы за одну прогулку услышать, как у Блока шумит город, скрипит весло и после долгой зимы просыпается весна.</p>
+ </div>`
+}
 function openPage(i){
- reader.classList.toggle('poem-reader', i >= 0)
  if(!reader.open){history.pushState({reading:true},'');reader.showModal();nativeBack?.show()}
  const x=poems[i]
  $('#num').textContent=x?'№ '+number(i)+' / 30':'Обложка'
  article.style.setProperty('--ink',inks[Math.max(0,i)%6])
- article.innerHTML=`<div class="mast">Блокъ</div><div class="by">Серебряный век<span>Александр Блок</span></div>`+
- (x?`<h2>${x.title}</h2>${illustration(i)}<p class="ep">${x.ep}</p><div class="verse">${x.st.map(s=>'<p>'+s.split('\n').map(l=>'<span>'+l+'</span>').join('')+'</p>').join('')}</div><aside><b>Почему я выбрал это стихотворение</b>${x.note}</aside>${photo(x.p)}`:
- `<h2>Серебряный век</h2><div class="kicker">30 СТИХОТВОРЕНИЙ • СБОРНИК</div>${photo(1)}<aside>От ночного фонаря до восхода солнца. Я собрал эти стихи, чтобы за одну прогулку услышать, как у Блока шумит город, скрипит весло и после долгой зимы просыпается весна.</aside>`)
+ article.innerHTML=x
+  ? `<div class="mast">Блокъ</div><div class="by">Серебряный век<span>Александр Блок</span></div><h2>${x.title}</h2>${illustration(i)}<p class="ep">${x.ep}</p><div class="verse">${x.st.map(s=>'<p>'+s.split('\n').map(l=>'<span>'+l+'</span>').join('')+'</p>').join('')}</div><aside><b>Почему я выбрал это стихотворение</b>${x.note}</aside>${photo(x.p)}`
+  : collectionCover()
  reader.scrollTop=0
 }
 $('#cover').onclick=()=>openPage(-2)

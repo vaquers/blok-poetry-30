@@ -94,3 +94,19 @@ article .by,article aside b,article figcaption,article a,article .kicker{font-fa
 }
 .poem-reader #reader-aurora .aurora-container{opacity:.72}
 .poem-reader :is(nav,.mast,.by,aside,.plate){border:0}
+
+.collection-cover{display:grid;justify-items:center;text-align:center;padding:clamp(12px,5cqw,26px) 0}
+.cover-author,.cover-count{margin:0;color:#d0dae7;font-size:clamp(11px,3cqw,14px)}
+.cover-author{text-transform:uppercase;letter-spacing:.13em}
+.collection-cover h2{
+ margin:12px 0 14px;font-size:clamp(33px,11cqw,66px);line-height:1;
+ letter-spacing:-.06em;
+}
+.cover-portrait{
+ display:block;width:min(83%,380px);height:auto;max-height:420px;object-fit:contain;object-position:center bottom;
+ margin-top:-12px;mask-image:linear-gradient(black 68%,transparent 99%);
+}
+.cover-intro{
+ max-width:32ch;margin:2px 0 0;color:#d4d7df;
+ font-size:clamp(13px,3.8cqw,16px);line-height:1.75;
+}
