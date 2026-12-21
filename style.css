@@ -84,3 +84,18 @@ article .verse{font:400 clamp(14px,4cqw,19px)/1.65 Unbounded,sans-serif}
 article .ep,article aside{font:400 clamp(13px,3.8cqw,16px)/1.65 Unbounded,sans-serif}
 article .ep{font-style:italic}
 article .by,article aside b,article figcaption,article a,article .kicker{font-family:Unbounded,sans-serif}
+
+.poem-reader #reader-aurora{
+ position:sticky;top:0;height:0;z-index:3;background:none;
+}
+.poem-reader #reader-aurora::before,
+.poem-reader #reader-aurora .aurora-container{
+ position:absolute;inset:0 0 auto;height:clamp(270px,52vh,520px);
+}
+.poem-reader #reader-aurora::before{
+ content:"";
+ background:radial-gradient(ellipse 75% 62% at 12% 0%,#94a3b852,transparent),
+            radial-gradient(ellipse 65% 58% at 95% 0%,#94a3b848,transparent);
+}
+.poem-reader #reader-aurora .aurora-container{opacity:.72}
+.poem-reader :is(nav,.mast,.by,aside,.plate){border:0}
