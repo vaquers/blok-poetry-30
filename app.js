@@ -34,16 +34,6 @@ const papers=poems.map((x,i)=>{
  return b
 })
 feed.append(...papers)
-const track=$('#track')
-function progress(){
- const range=document.documentElement.scrollHeight-innerHeight
- const ratio=range>0?Math.min(1,Math.max(0,scrollY/range)):0
- track.style.top=(24+ratio*66)+'%'
-}
-addEventListener('scroll',progress,{passive:true})
-addEventListener('resize',progress)
-addEventListener('pageshow',progress)
-progress()
 const nativeBack=tg?.isVersionAtLeast('6.1')?tg.BackButton:null
 $('#close').hidden=!!nativeBack
 const photo=p=>`<figure><img src="${photoUrl(p)}" alt="${captions[p]}"><figcaption><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:${photos[p]}">${captions[p]} ↗</a></figcaption></figure>`

@@ -21,8 +21,6 @@ h1 span{display:block;color:white}
 .plate img{position:absolute;display:block}
 footer{position:fixed;z-index:3;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,510px);padding:75px min(6vw,32px) var(--bottom);pointer-events:none}
 footer:before{content:'';position:absolute;inset:0 -100vw;z-index:-1;background:linear-gradient(transparent,#767676a3)}
-#track{position:fixed;top:24%;right:max(4%,calc(50% - 240px));color:#69696c;font-size:11px;line-height:8px;pointer-events:none}
-#track i{display:block;width:3px;height:32px;background:#eee;border-radius:3px;margin:0 auto 3px}
 dialog{position:fixed;inset:0;background:#f0ede4;color:#201d19;width:min(100%,650px);max-width:100%;height:100%;max-height:100%;margin:auto;border:0;padding:0;overscroll-behavior:contain}
 dialog::backdrop{background:#000c}
 body:has(dialog[open]){overflow:hidden}
@@ -52,4 +50,4 @@ a{color:inherit;text-underline-offset:3px}
 nav{justify-content:center;min-height:calc(48px + var(--top))}
 #close{position:absolute;left:5%}
 [hidden]{display:none!important}
-#track{transform:translateY(-50%);z-index:5}
+#track{position:fixed;top:50%;right:max(1px,calc(50% - 249px));transform:translateY(-50%);z-index:5}
